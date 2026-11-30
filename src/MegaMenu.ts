@@ -60,11 +60,33 @@ export default class MegaMenu extends LitElement {
             this.closeAllExceptOneSections(null);
             this.gotoPreviousSection();
         }
+
+        if (evt.key !== 'Tab' || evt.shiftKey) return;
+
+        const activeElement = document.activeElement as HTMLElement;
+        if (!activeElement) return;
+
+        const section = activeElement.closest(
+            'ilw-header-megamenu-section'
+        ) as MegaMenuSection | null;
+
+        if (!section || !section.expanded) return;
+
+        const focusables = section.querySelectorAll<HTMLElement>(
+            'a[href], button, input, select, textarea, [tabindex]:not([tabindex="-1"])'
+        );
+
+        const lastFocusable = focusables[focusables.length - 1];
+
+        if (activeElement === lastFocusable) {
+            section.expanded = false;
+        }
     }
 
     handleNavigationSectionToggleClick(evt: CustomEvent) {
         this.closeAllExceptOneSections(evt.target);
     }
+
 
     gotoPreviousSection() {
         let newNode: Element | null = null;
