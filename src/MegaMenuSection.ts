@@ -226,7 +226,7 @@ export default class MegaMenuSection extends LitElement {
             let columnend = Math.floor(listitems / 5) * 5;
             columnend = Math.min(columnend, 15);
             lists.forEach((list, index) => {
-                const position = index + 1;
+                const position = index;
                 if (position <= columnend) {
                     list.style.borderRight = 'solid 2px var(--il-storm-85, #d5d3d3)';
                 } else {
