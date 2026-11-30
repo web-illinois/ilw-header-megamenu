@@ -6,7 +6,7 @@ Links: **[ilw-header-megamenu in Builder](https://builder3.toolkit.illinois.edu/
 
 ## Overview
 
-An Illinois Mega Menu utilizes the standard design of the header menu, limited to only dropdown labels or singular links for top level items, no link combination toggles. The dropdown itself takes up the full-width of the container maxing out at 1270px, slightly exceeding the length of the main nav bar items. Each dropdown section has a maximum of 4 columns, evenly spaced with a diving bar between each.
+An Illinois Mega Menu utilizes the standard design of the header menu, including the ability to have a link and toggle dropdown or just a static label with toggle dropdown. The difference will be the dropdown takes up the full-width of the container maxing out at 1270px, slightly exceeding the length of the main nav bar items. Each dropdown section has a maximum of 4 columns, evenly spaced with a diving bar between each.
 
 The Mega Menu is not suited for more than 1 layer of nested lists, if you require more, use the original ilw-header-menu with nested ilw-header-menu-sections instead (flyout menu).
 
@@ -16,10 +16,11 @@ The ilw-header-megamenu should contain an unordered list. Each list item can con
 
 - a simple link or button (`<a>` or `<button>`)
 - an <ilw-header-megamenu-section> that contains a span and at least one unordered list of links. The span should contain `slot="label"`.
+- an <ilw-header-megamenu-section linked="true"> that contains an anchor and at least one unordered list of links. The anchor should contain `slot="link"`.
 
 
-Within each `ilw-header-megamenu-section` you can choose:
-- a basic unordered list of less than 20 links and no nesting. Each list item will be divided into groups of 5 or less. Adding more than 20 items will result in missing links. To make a solo-list use `class="solo-list"` otherwise you will get a list that only fills the first column.
+Within each `ilw-header-megamenu-section` or `ilw-header-megamenu-section linked="true"` you can choose:
+- a basic unordered list of links with no nesting. Each list item will horiztonally distributated into even groups with the last column taking the remainder of the group. To make a solo-list use `class="solo-list"` otherwise you will get a list that only fills the first column.
 OR
 - four seperated lists of links with nesting. Each new list will become it's own column. You can have as many list items within a list as you need using this method. Note that this has been specifically designed for a maximum of four columns, using more than four lists is *not advised* and will result in wrapped columns.
 
@@ -34,7 +35,7 @@ Optional action-left and action-right slots can contain:
 `compact`: a boolean value that will force the menu to be a hamburger menu. Before using this option, see Accessibility Notes and Use for more information.
 
 ## Classes
-`solo-list`: allows you to have a single list with a fixed background height and fills up the 4 columns, maxing out at 20 items with no nesting
+`solo-list`: allows you to have a single list horiztonally distributed across the 4 columns. It is not recommended to use this for lists with less than 7 items. 
 `span-2`: allows your secondary item to span 2 columns
 `span-3`: allows your secondary item to span 3 columns
 
@@ -44,8 +45,8 @@ Optional action-left and action-right slots can contain:
 <ilw-header-megamenu slot="navigation">
       <ul>
         <li>
-          <ilw-header-megamenu-section class="solo-list">
-            <span slot="label">Single Unordered List</span>
+          <ilw-header-megamenu-section linked="true" class="solo-list">
+            <a href="/" slot="link">Single Unordered List</a>
             <ul>
               <li><a href="/">Web Implementation Guidelines Group</a></li>
               <li><a href="/">Graduate Admissions</a></li>
@@ -209,6 +210,10 @@ When creating menus, do not include all your links inside the menu. Just focus o
 While it is tempting to hide your menu with the hamburger menu option, only do this if you have no other option. Hamburger menus harm usability because it hides the top-level categories and reduces the ability for users to browse to find what they want, especially for new users.
 
 ## Accessibility Notes and Use
+
+Solo lists have been created for accessibility of your menu. These should only be utilized when all your list items are related and children of the top-level label. If you need to create seperate sections within, use the specific columns to create separate lists and therefore understandable content for screen reader users.
+
+Reminder: The best practice for any section of your Mega Menu is to limit the number of items to the most necessary that are also clearly organized. This boosts accessibility reducing cognitive overload. The most number of links in any section should be 20, aim for less, if possible.
 
 Note from Keith: 
    - Navigation / Menus are unique in that most screen reader users will only expect linked items to exist inside of this element role. This means that any headings or static text should be avoided since they will likely be missed by this audience.

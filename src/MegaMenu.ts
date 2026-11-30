@@ -18,7 +18,7 @@ export default class MegaMenu extends LitElement {
         type: Number
     })
     width = 990;
-    
+
 
     static get styles() : CSSResultGroup {
         return unsafeCSS(styles);
@@ -47,7 +47,7 @@ export default class MegaMenu extends LitElement {
     handleWindowClick(evt: MouseEvent) {
         if (!this.contains(evt.target as HTMLElement)) this.closeAllExceptOneSections(null);
     }
-    
+
     handleWindowKeydown(evt: KeyboardEvent) {
         if (evt.key === 'Escape') this.closeAllExceptOneSections(null);
         if (evt.key === 'ArrowRight') {
@@ -66,61 +66,41 @@ export default class MegaMenu extends LitElement {
         this.closeAllExceptOneSections(evt.target);
     }
 
-  gotoPreviousSection() {
-    const activeElement = document.activeElement;
-    if (!activeElement) return;
-
-    const currentSection = activeElement.closest(
-        'ilw-header-megamenu-section'
-    ) || activeElement.closest('li a');
-
-    if (!currentSection) return;
-
-    const parentLi = currentSection.parentElement;
-    const previousLi = parentLi?.previousElementSibling;
-
-    if (!previousLi) return;
-
-    const previousSection = previousLi.querySelector(
-        'ilw-header-megamenu-section'
-    ) || previousLi.querySelector('a');
-
-    if (!previousSection) return;
-
-    if ('setFocus' in previousSection) {
-        (previousSection as MegaMenuSection).setFocus();
-    } else {
-        (previousSection as HTMLAnchorElement).focus();
+    gotoPreviousSection() {
+        let newNode: Element | null = null;
+        let activeElement = document.activeElement;
+        if (activeElement != null) {
+            if (activeElement.closest('li') && (activeElement.closest('li') as Element).previousElementSibling    ) {
+                const previousSibling = (activeElement.closest('li') as Element).previousElementSibling;
+                if (previousSibling && previousSibling.children.length > 0) {
+                    newNode = previousSibling.children[0];
+                }
+            }
+            if (newNode && newNode.tagName === 'ILW-HEADER-MEGAMENU-SECTION') {
+                (newNode as MegaMenuSection).setFocus(true);
+            } else {
+                (newNode as HTMLElement).focus();
+            }
+        }
     }
-}
 
-gotoNextSection() {
-    const activeElement = document.activeElement;
-    if (!activeElement) return;
-
-    const currentSection = activeElement.closest(
-        'ilw-header-megamenu-section'
-    ) || activeElement.closest('li a');
-
-    if (!currentSection) return;
-
-    const parentLi = currentSection.parentElement;
-    const nextLi = parentLi?.nextElementSibling;
-
-    if (!nextLi) return;
-
-    const nextSection = nextLi.querySelector(
-        'ilw-header-megamenu-section'
-    ) || nextLi.querySelector('a');
-
-    if (!nextSection) return;
-
-    if ('setFocus' in nextSection) {
-        (nextSection as MegaMenuSection).setFocus();
-    } else {
-        (nextSection as HTMLAnchorElement).focus();
+    gotoNextSection() {
+        let newNode: Element | null = null;
+        let activeElement = document.activeElement;
+        if (activeElement != null) {
+            if (activeElement.closest('li') && (activeElement.closest('li') as Element).nextElementSibling) {
+                const nextSibling = (activeElement.closest('li') as Element).nextElementSibling;
+                if (nextSibling && nextSibling.children.length > 0) {
+                    newNode = nextSibling.children[0];
+                }
+            }
+            if (newNode && newNode.tagName === 'ILW-HEADER-MEGAMENU-SECTION') {
+                (newNode as MegaMenuSection).setFocus();
+            } else {
+                (newNode as HTMLElement).focus();
+            }
+        }
     }
-}
 
     handleWindowResize() {
         let currentWidth = this.offsetWidth == 0 ? window.innerWidth : this.offsetWidth;
