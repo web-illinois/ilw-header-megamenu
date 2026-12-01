@@ -18,8 +18,8 @@
       "template": "1.0"
     },
     {
-      "name": "1.1.0",
-      "notes": "The 1.1.0 release includes the ability to link header mega menu top-levelsections.",
+      "name": "1.1.6",
+      "notes": "The 1.1.0 release includes the ability to link header Mega Menu top-level sections. Minor design updates for margin and layout have also been included. Includes a fix that only allows one dropdown to be open at a time.",
       "template": "1.1"
     }
   ]
