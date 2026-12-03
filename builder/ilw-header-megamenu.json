@@ -19,7 +19,12 @@
     },
     {
       "name": "1.1.6",
-      "notes": "The 1.1.0 release includes the ability to link header Mega Menu top-level sections. Minor design updates for margin and layout have also been included. Includes a fix that only allows one dropdown to be open at a time.",
+      "notes": "The 1.1.6 release includes the ability to link header Mega Menu top-level sections. Minor design updates for margin and layout have also been included. Includes a fix that only allows one dropdown to be open at a time.",
+      "template": "1.1"
+    },
+    {
+      "name": "1.1.7",
+      "notes": "Includes a fix for the vertical mobile layout on all browsers.",
       "template": "1.1"
     }
   ]
