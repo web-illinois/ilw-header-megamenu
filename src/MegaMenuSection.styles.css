@@ -199,13 +199,14 @@ div.list-wrapper {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   overflow: hidden;
+  max-width: 100vw;
 }
 
-/* @media (max-width: 989px) {
+@media (max-width: 989px) {
   div.list-wrapper {
     all: unset;
   }
-} */
+}
 
 ::slotted(ul:last-of-type) {
   border: none !important;
